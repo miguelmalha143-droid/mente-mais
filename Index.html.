@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MENTE+ | Sua mente importa</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d1c;
+  color: white;
+}
+header {
+  padding: 25px;
+  text-align: center;
+  background: #111b35;
+}
+.logo {
+  font-size: 35px;
+  font-weight: bold;
+  color: #55e6c1;
+}
+.hero {
+  text-align: center;
+  padding: 65px 20px;
+  background: linear-gradient(140deg,#101d3b,#172d50);
+}
+.hero h1 { font-size: 36px; }
+.hero p { color: #c5d1e7; line-height: 1.6; }
+section {
+  max-width: 850px;
+  margin: auto;
+  padding: 25px;
+}
+.card {
+  background: #15213b;
+  padding: 22px;
+  margin: 15px 0;
+  border-radius: 15px;
+}
+button {
+  background: #55e6c1;
+  color: #071a20;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  border: none;
+  margin: 10px 0;
+}
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #9eabc3;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MENTE+</div>
+  <p>Sua mente importa. Você importa.</p>
+</header>
+
+<div class="hero">
+  <h1>Cuide da sua mente! 💚</h1>
+  <p>Um espaço de acolhimento, informação e orientação<br>
+  para você entender melhor seus sentimentos.</p>
+  <button onclick="document.getElementById('conselhos').scrollIntoView()">Começar</button>
+</div>
+
+<section id="conselhos">
+  <h2>🌱 Conselhos para o seu dia</h2>
+
+  <div class="card">
+    <h3>🧠 Dificuldade de concentração?</h3>
+    <p>Experimente dividir suas tarefas em pequenas etapas.
+    Faça uma coisa de cada vez e descanse quando precisar.</p>
+  </div>
+
+  <div class="card">
+    <h3>💚 Ansiedade e preocupação?</h3>
+    <p>Tente respirar devagar, reconhecer o que está sentindo
+    e conversar com alguém de confiança.</p>
+  </div>
+
+  <div class="card">
+    <h3>⭐ Autoestima</h3>
+    <p>Você não precisa ser perfeito. Cada pequeno progresso
+    também é uma conquista.</p>
+  </div>
+</section>
+
+<section>
+  <h2>💬 Como você está hoje?</h2>
+  <p>Escreva como está se sentindo:</p>
+  <input id="sentimento" placeholder="Conte como está se sentindo...">
+  <button onclick="responder()">Enviar</button>
+  <div id="resposta" class="card" style="display:none"></div>
+</section>
+
+<footer>
+  <p>MENTE+ © 2026</p>
+  <p>Informações educativas. Não substituem avaliação ou tratamento profissional.</p>
+</footer>
+
+<script>
+function responder() {
+  const texto = document.getElementById('sentimento').value.trim();
+  const resposta = document.getElementById('resposta');
+
+  if (!texto) {
+    alert('Escreva como você está se sentindo!');
+    return;
+  }
+
+  resposta.style.display = 'block';
+  resposta.innerHTML = '<h3>Obrigado por compartilhar! 💚</h3><p>Seus sentimentos merecem atenção. Procure alguém de confiança se precisar de apoio.</p>';
+}
+</script>
+
+</body>
+</html>
